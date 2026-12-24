@@ -31,4 +31,21 @@ console.log("you dont have enough money")
 }
 
 
-module.exports = {deposit,withdraw}
+function transferMoney(){
+    const id1 = idExists(users)
+    const id2 = idExists(users)
+    if (!(id1 || id2)){
+        console.log("id not exist");
+        return  }
+const amount = getPositiveNumber("please enter positive num to transfer\n");
+const haveMoney = users.filter((user) => user.id === id1 && user.balance >= amount).map((user) => user.balance-=amount);
+    if (haveMoney.length > 0){
+users.filter((user) => user.id === id2).map((user) => user.balance+=amount);
+console.log("transfer completed successfully");
+return 
+    }
+console.log("you dont have enough money");
+
+}
+
+module.exports = {deposit,withdraw,transferMoney}

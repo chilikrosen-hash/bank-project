@@ -1,5 +1,5 @@
 const {createCustomer,users,showCustomers,searchCustomer,closeAccount} = require("./customer")
-const {deposit,withdraw} = require("./bank-manager")
+const {deposit,withdraw,transferMoney} = require("./bank-manager")
 const{showStatics} = require("./satatics.js")
 
 const readlineSync = require("readline-sync")
@@ -15,12 +15,13 @@ console.log(`
 5. Search Customer
 6. Close Account
 7. Show Statistics
-8. Close System 
+8. Transfer money
+9. Close System 
  `
 );
 
     let userInput = readlineSync.question()
-    if (userInput === "8"){
+    if (userInput === "9"){
         console.log("bye bye");
         break
         
@@ -44,6 +45,9 @@ console.log(`
     }
     else if (userInput === "7"){
         showStatics()
+    }
+    else if (userInput === "8"){
+        transferMoney()
     }
 }
 
