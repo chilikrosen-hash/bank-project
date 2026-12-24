@@ -1,5 +1,7 @@
-const {createCustomer,users,showCustomers} = require("./customer")
-const {deposit} = require("./bank-manager")
+const {createCustomer,users,showCustomers,searchCustomer,closeAccount} = require("./customer")
+const {deposit,withdraw} = require("./bank-manager")
+const{showStatics} = require("./satatics.js")
+
 const readlineSync = require("readline-sync")
 
 function main(){
@@ -30,6 +32,18 @@ console.log(`
     }
     else if (userInput === "3"){
         deposit(users)
+    }
+    else if (userInput === "4"){
+        withdraw(users)
+    }
+    else if (userInput === "5"){
+        searchCustomer()
+    }
+    else if (userInput === "6"){
+        closeAccount()
+    }
+    else if (userInput === "7"){
+        showStatics()
     }
 }
 

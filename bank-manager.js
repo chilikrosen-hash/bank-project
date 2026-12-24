@@ -22,8 +22,13 @@ const withdraw = (users) => {
     if (!(id)){
         console.log("id not exist");
         return  }
-    
+const amount = getPositiveNumber("please enter positive num to withdrew\n");
+const haveMoney = users.filter((user) => user.id === id && user.balance >= amount).map((user) => user.balance-=amount);
+if (haveMoney.length > 0){
+console.log("Withdrew completed successfully") 
+return};
+console.log("you dont have enough money")
 }
 
 
-module.exports = {deposit}
+module.exports = {deposit,withdraw}
